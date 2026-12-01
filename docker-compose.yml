@@ -1,0 +1,21 @@
+version: "3.8"
+
+# Optional local development convenience — NOT required to run the app.
+# Start Postgres with: docker compose up -d
+# Then run the backend normally (./mvnw spring-boot:run) against it.
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: photosharing-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: photosharing
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - photosharing_pgdata:/var/lib/postgresql/data
+
+volumes:
+  photosharing_pgdata:
